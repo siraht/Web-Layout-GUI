@@ -453,6 +453,10 @@ export function useWebLayoutGui(options = {}) {
       containerWidth,
       items,
       frameStorageKey,
+      resetConfig: () => {
+        setConfig(cloneLayoutConfig(initialConfig));
+        setSelectedBreakpointId('base');
+      },
     },
   };
 }
@@ -480,6 +484,7 @@ export function WebLayoutOverlay({
   containerWidth,
   items = [],
   frameStorageKey = defaultStorageKeys.frame,
+  resetConfig,
 }) {
   injectStyles();
   const [frame, setFrame] = useState(() => clampFrame(readJsonStorage(frameStorageKey) || defaultFrame()));
@@ -577,8 +582,12 @@ export function WebLayoutOverlay({
   };
 
   const resetAll = () => {
-    setConfig(cloneLayoutConfig(defaultLayoutConfig));
-    setSelectedBreakpointId('base');
+    if (typeof resetConfig === 'function') {
+      resetConfig();
+    } else {
+      setConfig(cloneLayoutConfig(defaultLayoutConfig));
+      setSelectedBreakpointId('base');
+    }
   };
 
   const startDrag = (event) => {
