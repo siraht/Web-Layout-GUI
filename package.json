@@ -1,0 +1,25 @@
+{
+  "name": "web-layout-gui",
+  "version": "0.1.0",
+  "description": "A draggable breakpoint-aware visual overlay for tuning CSS grid layouts in React apps.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "layout",
+    "grid",
+    "react",
+    "overlay",
+    "breakpoints"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18"
+  }
+}
